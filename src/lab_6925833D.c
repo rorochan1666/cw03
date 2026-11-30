@@ -7,7 +7,7 @@
 int compare_files(  FILE *file_1, FILE *file_2, 
                     char *line_1, char *line_2, int *line_number )
 {
-    // TODO: write your code here
+    // compare_files: write your code here
 }
 
 // DO NOT change the code below
@@ -35,3 +35,5 @@ int main()
 }
 #endif
 // DO NOT change the code above
+#define
+#define
