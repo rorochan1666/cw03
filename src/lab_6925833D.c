@@ -66,4 +66,3 @@ int main()
 #endif
 // DO NOT change the code above
 
-#define
