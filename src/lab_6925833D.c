@@ -4,10 +4,40 @@
 
 #define MAX_LINE_LEN 1000
 
-int compare_files(  FILE *file_1, FILE *file_2, 
+#ifndef FILE_1_PATH
+#define FILE_1_PATH "file_1.txt"
+#endif
+#ifndef FILE_2_PATH
+#define FILE_2_PATH "file_2.txt"
+#endif
+
+int compare_files(  FILE *file_1, FILE *file_2,
                     char *line_1, char *line_2, int *line_number )
 {
-    // compare_files: write your code here
+    while (1)
+    {
+        char *r1 = fgets(line_1, MAX_LINE_LEN, file_1);
+        char *r2 = fgets(line_2, MAX_LINE_LEN, file_2);
+
+        if (r1 == NULL && r2 == NULL)        /* both ended: identical */
+            return 0;
+
+        if (r1 == NULL) {
+            line_1[0] = '\0';
+            return 1;
+        }
+        if (r2 == NULL) {
+            line_2[0] = '\0';
+            return 1;
+        }
+
+        if (strcmp(line_1, line_2) == 0) {
+            (*line_number)++;
+            continue;
+        }
+
+        return 1;
+    }
 }
 
 // DO NOT change the code below
@@ -35,5 +65,5 @@ int main()
 }
 #endif
 // DO NOT change the code above
-#define
+
 #define
